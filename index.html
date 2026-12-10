@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#102d52">
+
+    <title>Conecta Empleo</title>
+
+    <!-- Conexión con CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Conexión con JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="topbar">
+
+        <div class="brand">
+            Conecta <span>Empleo</span>
+        </div>
+
+        <div class="hello">
+            ▷ Hola H
+        </div>
+
+    </header>
+
+
+    <main class="shell">
+
+        <!-- ================================= -->
+        <!-- PANTALLA 1: INICIO -->
+        <!-- ================================= -->
+
+        <section id="access"
+                 class="screen active"
+                 aria-labelledby="access-title">
+
+            <div class="panel intro">
+
+                <p class="eyebrow">Bienvenido</p>
+
+                <h1 id="access-title">
+                    Encuentra tu próxima oportunidad
+                </h1>
+
+                <p>
+                    Explora ofertas laborales como invitado
+                    o regístrate para simular una postulación.
+                </p>
+
+                <div class="actions">
+
+                    <button id="guestBtn"
+                            type="button"
+                            class="primary">
+                        Invitado →
+                    </button>
+
+                    <button id="registerBtn"
+                            type="button"
+                            class="primary">
+                        Registrar →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PANTALLA 2: REGISTRO -->
+        <!-- ================================= -->
+
+        <section id="registration"
+                 class="screen"
+                 aria-labelledby="register-title"
+                 hidden>
+
+            <div class="panel narrow">
+
+                <p class="eyebrow">
+                    Registrar → Búsqueda y filtros
+                </p>
+
+                <h1 id="register-title">
+                    Formulario de Registro
+                </h1>
+
+                <p>
+                    Utiliza únicamente datos ficticios.
+                    La información no se envía a ningún servidor.
+                </p>
+
+                <form id="registerForm" novalidate>
+
+                    <div class="form-grid">
+
+                        <!-- NOMBRE -->
+                        <div class="field">
+
+                            <label for="name">
+                                Nombre
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                maxlength="80"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <small class="error"
+                                   id="nameError"></small>
+
+                        </div>
+
+
+                        <!-- CORREO -->
+                        <div class="field">
+
+                            <label for="email">
+                                Correo
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                maxlength="100"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <small class="error"
+                                   id="emailError"></small>
+
+                        </div>
+
+
+                        <!-- NÚMERO -->
+                        <div class="field">
+
+                            <label for="phone">
+                                Número
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                inputmode="numeric"
+                                maxlength="15"
+                                required
+                            >
+
+                            <small class="error"
+                                   id="phoneError"></small>
+
+                        </div>
+
+
+                        <!-- DNI -->
+                        <div class="field">
+
+                            <label for="dni">
+                                DNI
+                            </label>
+
+                            <input
+                                type="text"
+                                id="dni"
+                                name="dni"
+                                inputmode="numeric"
+                                maxlength="8"
+                                required
+                            >
+
+                            <small class="error"
+                                   id="dniError"></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="registerMessage"
+                       class="status"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+
+
+                    <div class="actions">
+
+                        <button
+                            type="button"
+                            class="secondary"
+                            data-back="true">
+                            Regresar
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary">
+                            Crear
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PANTALLA 3: BÚSQUEDA Y FILTROS -->
+        <!-- ================================= -->
+
+        <section id="search"
+                 class="screen"
+                 aria-labelledby="search-title"
+                 hidden>
+
+            <div class="flow-grid">
+
+                <!-- PANEL DE FILTROS -->
+                <aside class="panel filters">
+
+                    <h1 id="search-title">
+                        Búsqueda y filtros
+                    </h1>
+
+                    <form id="filterForm">
+
+                        <!-- TIPO DE USUARIO -->
+                        <fieldset>
+
+                            <legend>
+                                Sección:
+                            </legend>
+
+                            <label class="radio">
+
+                                <input
+                                    type="radio"
+                                    name="section"
+                                    value="Invitado"
+                                >
+
+                                Invitado
+
+                            </label>
+
+
+                            <label class="radio">
+
+                                <input
+                                    type="radio"
+                                    name="section"
+                                    value="Participantes"
+                                    checked
+                                >
+
+                                Participantes
+
+                            </label>
+
+
+                            <label class="radio">
+
+                                <input
+                                    type="radio"
+                                    name="section"
+                                    value="Profesionales"
+                                >
+
+                                Profesionales
+
+                            </label>
+
+                        </fieldset>
+
+
+                        <!-- CARRERA -->
+                        <div class="field">
+
+                            <label for="career">
+                                Carrera
+                            </label>
+
+                            <select id="career">
+
+                                <option value="">
+                                    Todas
+                                </option>
+
+                                <option>
+                                    Tecnología
+                                </option>
+
+                                <option>
+                                    Administración
+                                </option>
+
+                                <option>
+                                    Diseño
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- EXPERIENCIA -->
+                        <div class="field">
+
+                            <label for="experience">
+                                Tiempo / Experiencia
+                            </label>
+
+                            <select id="experience">
+
+                                <option value="">
+                                    Cualquiera
+                                </option>
+
+                                <option value="0">
+                                    Sin experiencia
+                                </option>
+
+                                <option value="1">
+                                    1 a 2 años
+                                </option>
+
+                                <option value="3">
+                                    3 años o más
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- HORARIO -->
+                        <div class="field">
+
+                            <label for="schedule">
+                                Horario
+                            </label>
+
+                            <select id="schedule">
+
+                                <option value="">
+                                    Todos
+                                </option>
+
+                                <option>
+                                    Tiempo completo
+                                </option>
+
+                                <option>
+                                    Medio tiempo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- MODALIDAD -->
+                        <div class="field">
+
+                            <label for="mode">
+                                Modalidad
+                            </label>
+
+                            <select id="mode">
+
+                                <option value="">
+                                    Todas
+                                </option>
+
+                                <option>
+                                    Presencial
+                                </option>
+
+                                <option>
+                                    Remoto
+                                </option>
+
+                                <option>
+                                    Híbrido
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- BOTÓN FILTRAR -->
+                        <button
+                            type="submit"
+                            class="primary full">
+
+                            Filtrar →
+
+                        </button>
+
+                    </form>
+
+                </aside>
+
+
+                <!-- FLECHA DEL BOCETO -->
+                <div class="flow-arrow"
+                     aria-hidden="true">
+                    →
+                </div>
+
+
+                <!-- RESULTADOS -->
+                <section class="results"
+                         aria-labelledby="results-title">
+
+                    <div class="section-heading">
+
+                        <h2 id="results-title">
+                            Trabajos disponibles
+                        </h2>
+
+                        <span id="resultCount"
+                              class="pill"
+                              aria-live="polite">
+                        </span>
+
+                    </div>
+
+
+                    <p id="filterStatus"
+                       class="muted"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+
+
+                    <!-- JavaScript mostrará aquí
+                         Trabajo A, Trabajo B, etc. -->
+
+                    <div id="jobList"
+                         class="job-list">
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PANTALLA 4: CONFIRMACIÓN -->
+        <!-- ================================= -->
+
+        <section id="detail"
+                 class="screen"
+                 aria-labelledby="detail-title"
+                 hidden>
+
+            <div class="panel narrow">
+
+                <p class="eyebrow">
+                    Trabajo seleccionado → Confirmación
+                </p>
+
+                <h1 id="detail-title">
+                    Confirmación
+                </h1>
+
+
+                <!-- NOMBRE DEL TRABAJO -->
+                <h2 id="detailJob"></h2>
+
+
+                <!-- INFORMACIÓN DEL TRABAJO -->
+                <dl class="details">
+
+                    <div>
+
+                        <dt>Sueldo</dt>
+
+                        <dd id="detailSalary"></dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt>Horario</dt>
+
+                        <dd id="detailSchedule"></dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt>Categoría</dt>
+
+                        <dd id="detailCategory"></dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt>Lugar</dt>
+
+                        <dd id="detailPlace"></dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt>Requisitos</dt>
+
+                        <dd id="detailRequirements"></dd>
+
+                    </div>
+
+                </dl>
+
+
+                <p class="muted">
+
+                    Revisa la información antes de confirmar.
+
+                    Esta postulación es una simulación
+                    y no se enviará a ninguna empresa.
+
+                </p>
+
+
+                <!-- MENSAJE DE CONFIRMACIÓN -->
+                <p id="confirmStatus"
+                   class="status"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+
+                <!-- BOTONES -->
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        id="detailBack"
+                        class="secondary">
+
+                        Regresar
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="confirmBtn"
+                        class="primary">
+
+                        Confirmación
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- PIE DE PÁGINA -->
+    <!-- ================================= -->
+
+    <footer>
+
+        Conecta Empleo |
+        Demostración sin envíos reales
+
+    </footer>
+
+</body>
+
+</html>

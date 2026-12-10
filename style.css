@@ -1,0 +1,793 @@
+/* ==========================================
+   CONECTA EMPLEO
+   ARCHIVO: style.css
+========================================== */
+
+
+/* ==========================================
+   1. COLORES GENERALES
+========================================== */
+
+:root {
+    color-scheme: light;
+
+    --blue: #102d52;
+    --blue2: #193d68;
+
+    --orange: #a9470b;
+
+    --white: #ffffff;
+
+    --ink: #172b42;
+
+    --muted: #526478;
+
+    --border: #b8c7d5;
+
+    --bg: #f7f9fc;
+}
+
+
+/* ==========================================
+   2. ESTILOS GENERALES
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.55;
+
+    background: var(--white);
+
+    color: var(--ink);
+}
+
+
+/* ==========================================
+   3. ENCABEZADO
+========================================== */
+
+.topbar {
+    background: var(--blue);
+
+    color: white;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px max(
+        24px,
+        calc((100vw - 1120px) / 2)
+    );
+}
+
+
+/* LOGOTIPO */
+
+.brand {
+    font-size: 1.4rem;
+
+    font-weight: 800;
+}
+
+.brand span {
+    color: #ffbf91;
+}
+
+
+/* SALUDO */
+
+.hello {
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   4. CONTENEDOR PRINCIPAL
+========================================== */
+
+.shell {
+    max-width: 1120px;
+
+    margin: 0 auto;
+
+    padding: 50px 24px;
+
+    min-height: 70vh;
+}
+
+
+/* ==========================================
+   5. CONTROL DE PANTALLAS
+========================================== */
+
+.screen[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   6. PANELES
+========================================== */
+
+.panel {
+    background: var(--bg);
+
+    border: 1px solid var(--border);
+
+    border-top: 6px solid var(--blue);
+
+    border-radius: 14px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 8px 25px #102d5210;
+}
+
+
+/* PANEL DE INICIO */
+
+.intro {
+    max-width: 750px;
+
+    margin: 5vh auto;
+
+    text-align: center;
+
+    padding: 55px 36px;
+}
+
+
+/* PANEL DE REGISTRO Y CONFIRMACIÓN */
+
+.narrow {
+    max-width: 690px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   7. TÍTULOS Y TEXTOS
+========================================== */
+
+.eyebrow {
+    color: var(--blue2);
+
+    font-weight: 750;
+
+    letter-spacing: 0.02em;
+}
+
+
+h1,
+h2 {
+    line-height: 1.2;
+
+    color: var(--blue);
+
+    margin: 0 0 20px;
+}
+
+
+h1 {
+    font-size: clamp(
+        1.7rem,
+        3vw,
+        2.4rem
+    );
+}
+
+
+h2 {
+    font-size: 1.4rem;
+}
+
+
+.intro p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   8. BOTONES
+========================================== */
+
+.actions {
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-top: 26px;
+}
+
+
+.intro .actions {
+    justify-content: center;
+}
+
+
+button {
+    font: inherit;
+
+    min-height: 46px;
+
+    padding: 10px 22px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: 750;
+
+    border: 2px solid transparent;
+}
+
+
+/* BOTÓN NARANJA */
+
+button.primary {
+    background: var(--orange);
+
+    color: #ffffff;
+}
+
+
+button.primary:hover {
+    background: #873605;
+}
+
+
+/* BOTÓN REGRESAR */
+
+button.secondary {
+    background: white;
+
+    color: var(--blue);
+
+    border-color: var(--blue);
+}
+
+
+button.secondary:hover {
+    background: #eaf1f9;
+}
+
+
+/* BOTÓN DESHABILITADO */
+
+button:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* ACCESIBILIDAD DEL TECLADO */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e77a24;
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   9. FORMULARIO DE REGISTRO
+========================================== */
+
+.field {
+    margin: 0 0 18px;
+}
+
+
+.field label {
+    display: block;
+
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+
+input:not([type="radio"]),
+select {
+    width: 100%;
+
+    border: 1px solid #7c91a6;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: var(--ink);
+
+    font: inherit;
+
+    min-height: 45px;
+
+    padding: 9px 12px;
+}
+
+
+/* DISTRIBUCIÓN DE CAMPOS */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 0 18px;
+}
+
+
+/* MENSAJES DE ERROR */
+
+.error {
+    color: #9d1d1d;
+
+    display: block;
+
+    min-height: 1.2em;
+
+    font-weight: 650;
+}
+
+
+/* MENSAJES DEL SISTEMA */
+
+.status:not(:empty) {
+    padding: 12px 15px;
+
+    background: #e8f3ff;
+
+    border-left: 4px solid var(--blue);
+
+    border-radius: 5px;
+}
+
+
+/* ==========================================
+   10. PANTALLA DE BÚSQUEDA
+========================================== */
+
+.flow-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(245px, 320px)
+        34px
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+}
+
+
+/* PANEL DE FILTROS */
+
+.filters {
+    padding: 24px;
+}
+
+
+.filters h1 {
+    font-size: 1.65rem;
+}
+
+
+/* ==========================================
+   11. TIPO DE USUARIO
+========================================== */
+
+.filters fieldset {
+    border: 0;
+
+    padding: 0;
+
+    margin: 0 0 22px;
+}
+
+
+.filters legend {
+    font-weight: 750;
+
+    margin-bottom: 8px;
+}
+
+
+.radio {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 5px 0;
+
+    cursor: pointer;
+}
+
+
+.radio input {
+    accent-color: var(--orange);
+
+    width: 18px;
+
+    height: 18px;
+}
+
+
+/* BOTÓN FILTRAR */
+
+.full {
+    width: 100%;
+}
+
+
+/* ==========================================
+   12. FLECHA DEL BOCETO
+========================================== */
+
+.flow-arrow {
+    color: var(--orange);
+
+    font-size: 2rem;
+
+    font-weight: 800;
+
+    padding-top: 125px;
+}
+
+
+/* ==========================================
+   13. RESULTADOS DE TRABAJOS
+========================================== */
+
+.section-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+/* CONTADOR DE RESULTADOS */
+
+.pill {
+    background: var(--blue);
+
+    color: #ffffff;
+
+    border-radius: 20px;
+
+    padding: 5px 12px;
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+}
+
+
+/* TEXTO SECUNDARIO */
+
+.muted {
+    color: var(--muted);
+}
+
+
+/* LISTADO DE TRABAJOS */
+
+.job-list {
+    display: grid;
+
+    gap: 16px;
+}
+
+
+/* ==========================================
+   14. TARJETAS DE TRABAJO
+========================================== */
+
+.job {
+    border: 1px solid var(--border);
+
+    border-left: 6px solid var(--blue);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    background: var(--white);
+
+    box-shadow:
+        0 5px 15px #102d520d;
+}
+
+
+/* NOMBRE DEL TRABAJO */
+
+.job h3 {
+    margin: 0 0 12px;
+
+    color: var(--blue);
+
+    font-size: 1.3rem;
+}
+
+
+/* INFORMACIÓN DE OFERTAS */
+
+.job dl,
+.details {
+    margin: 0;
+}
+
+
+.job dl {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+}
+
+
+.job dt,
+.details dt {
+    font-weight: 750;
+
+    color: var(--blue);
+}
+
+
+.job dd,
+.details dd {
+    margin: 0;
+}
+
+
+/* BOTÓN VER */
+
+.job .actions {
+    justify-content: flex-end;
+
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   15. PANTALLA DE CONFIRMACIÓN
+========================================== */
+
+.details {
+    display: grid;
+
+    gap: 0;
+}
+
+
+.details > div {
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: grid;
+
+    grid-template-columns:
+        135px 1fr;
+
+    gap: 12px;
+}
+
+
+/* ==========================================
+   16. PIE DE PÁGINA
+========================================== */
+
+footer {
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 24px;
+}
+
+
+/* ==========================================
+   17. RESPONSIVE PARA TABLETS
+========================================== */
+
+@media (max-width: 760px) {
+
+    .shell {
+        padding: 25px 16px;
+    }
+
+    .flow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+
+        padding: 0;
+
+        text-align: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        margin: 0;
+
+        padding: 35px 20px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .topbar {
+        padding: 17px 16px;
+    }
+
+    .job dl {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   18. RESPONSIVE PARA CELULARES
+========================================== */
+
+@media (max-width: 390px) {
+
+    .brand {
+        font-size: 1.1rem;
+    }
+
+    .hello {
+        font-size: 0.9rem;
+    }
+
+    .job dl {
+        grid-template-columns: 1fr;
+    }
+
+    .details > div {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .actions button {
+        flex: 1;
+    }
+
+}
+
+
+/* ==========================================
+   19. ANIMACIONES SUAVES
+========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    button {
+        transition: background 0.15s;
+    }
+
+}
+
+
+/* ==========================================
+   20. MODO OSCURO AUTOMÁTICO
+========================================== */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        --white: #111d2c;
+
+        --bg: #1a2c42;
+
+        --ink: #f2f5fa;
+
+        --muted: #c1cfdf;
+
+        --border: #6f879f;
+
+        --blue: #c9e1ff;
+
+        --blue2: #d4e7ff;
+
+        --orange: #a9470b;
+    }
+
+    body {
+        background: var(--white);
+    }
+
+    .topbar {
+        background: #0b213e;
+    }
+
+    .brand,
+    .topbar .hello {
+        color: #ffffff;
+    }
+
+    .panel,
+    .job {
+        box-shadow: none;
+    }
+
+    .pill {
+        background: #294e77;
+    }
+
+    .job dt,
+    .details dt {
+        color: #c9e1ff;
+    }
+
+    input:not([type="radio"]),
+    select {
+        background: #101c2a;
+
+        color: white;
+
+        border-color: #9ab0c7;
+    }
+
+    button.secondary {
+        background: #132b47;
+
+        color: #ffffff;
+
+        border-color: #a9c6e5;
+    }
+
+    .status:not(:empty) {
+        background: #203e5a;
+    }
+
+    button.primary {
+        background: #a9470b;
+    }
+
+}
